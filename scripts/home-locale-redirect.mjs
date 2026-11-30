@@ -10,7 +10,7 @@ if(path!=='/'&&path!=='/index.html')return;
 try{
 var q=new URLSearchParams(location.search).get('lang');
 if(q&&['en','de','fr','it'].indexOf(q)>=0)return;
-if(localStorage.getItem('zuraio-locale'))return;
+if(localStorage.getItem('zuraio-locale')||localStorage.getItem('language'))return;
 }catch(e){return;}
 var tz='';
 try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}

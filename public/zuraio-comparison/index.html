@@ -1,6 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script data-zuraio-bare-slug-locale-redirect>(function(){
+var ua=navigator.userAgent||'';
+if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|linkedinbot|whatsapp|slack|twitterbot/i.test(ua))return;
+try{
+var q=new URLSearchParams(location.search).get('lang');
+if(q&&['en','de','fr','it'].indexOf(q)>=0)return;
+}catch(e){return;}
+var path=location.pathname,segments=path.split('/').filter(Boolean),baseSeg=segments[0]==='zuraio'?1:0;
+var locSeg=segments[baseSeg];
+if(locSeg==='de'||locSeg==='fr'||locSeg==='it'||locSeg==='en')return;
+var stored;
+try{
+stored=localStorage.getItem('zuraio-locale')||localStorage.getItem('language');
+if(stored==='en'||!stored||['de','fr','it'].indexOf(stored)<0)return;
+if(localStorage.getItem('language')&&!localStorage.getItem('zuraio-locale')){
+localStorage.setItem('zuraio-locale',stored);localStorage.removeItem('language');
+}
+}catch(e){return;}
+var rest=segments.slice(baseSeg),file;
+if(!rest.length){file='index.html';}
+else{
+file=rest[rest.length-1];
+if(file!=='index.html'&&file.indexOf('.html')<0)file=file+'.html';
+}
+var siteBase=segments[0]==='zuraio'?'/zuraio':'';
+var suffix=(location.search||'')+(location.hash||'');
+var target;
+if(file==='index.html'){
+target=(siteBase||'')+'/'+stored+'/'+suffix;
+}else{
+target=(siteBase||'')+'/'+stored+'/'+file+suffix;
+}
+if(target!==path+suffix){location.replace(target);}
+})();</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -13,10 +47,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20260909-origin">
-<link rel="stylesheet" href="css/homepage-preview.css?v=20261010j">
+<link rel="stylesheet" href="css/site.css?v=20261130b-origin">
+<link rel="stylesheet" href="css/homepage-preview.css?v=20261130b">
   <meta name="description" content="Zuraio answers emails, prepares meetings and finds what you need in your company knowledge, always with sources.">
 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -116,6 +160,6 @@
 <aside id="alt-home-todos" class="alt-todo-list wrap" hidden></aside>
 
 <div id="site-footer"></div>
-<script type="module" src="js/alt-homepage.js?v=20261010j"></script>
+<script type="module" src="js/alt-homepage.js?v=20261130b"></script>
 </body>
 </html>

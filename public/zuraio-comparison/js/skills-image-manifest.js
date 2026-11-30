@@ -128,5 +128,5 @@ export const SKILLS_IMAGE_MANIFEST = {
       }
     }
   },
-  "generatedAt": "2026-11-29T20:01:17.821Z"
+  "generatedAt": "2026-11-30T18:49:32.554Z"
 };

@@ -1,21 +1,15 @@
 import { CONTACT_FOUNDERS, getContactCopy } from './copy-contact.js';
 import { renderAltHomeHeader, renderAltHomeFooter } from './alt-homepage-chrome.js';
-import { assetHref, currentLocale, getLocaleFromPathname } from './path-locale.js';
+import { assetHref } from './path-locale.js';
 import { resolveRouteFromLocation } from './site-routes.js';
-import { initContactForm } from './contact-form.js?v=20261010j';
+import { initContactForm } from './contact-form.js?v=20261130b';
+import { ensureBareSlugLocaleRedirect } from './bare-slug-locale.js';
+import { contentLocale } from './content-locale.js';
 
 const FOUNDER_PREVIEW = 'zuraio/assets/team-preview';
 
-function pageLocale() {
-  return getLocaleFromPathname() ?? (document.documentElement.lang || 'en');
-}
-
-function copyLocale() {
-  return currentLocale();
-}
-
 function viewingLocale() {
-  return currentLocale();
+  return contentLocale();
 }
 
 function routeHref(key) {
@@ -126,14 +120,15 @@ function applyStarterQueryParam() {
 }
 
 function boot() {
+  if (ensureBareSlugLocaleRedirect()) return;
   document.body.setAttribute('data-alt-chrome', '');
-  const locale = pageLocale();
-  const copy = getContactCopy(copyLocale());
+  const locale = contentLocale();
+  const copy = getContactCopy(locale);
   document.title = copy.metaTitle;
   document.documentElement.lang = locale;
 
-  renderAltHomeHeader(copy, copyLocale(), { mode: 'site' });
-  renderAltHomeFooter({ footerTrademark: copy.footerTrademark }, copyLocale(), { mode: 'site' });
+  renderAltHomeHeader(copy, locale, { mode: 'site' });
+  renderAltHomeFooter({ footerTrademark: copy.footerTrademark }, locale, { mode: 'site' });
 
   const main = document.getElementById('contact-main');
   if (main) main.innerHTML = renderMain(copy);

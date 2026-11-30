@@ -8,7 +8,7 @@ const CACHE_FILE = path.join(ROOT, 'site-asset-cache.txt');
 const STALE = ['20261010i', '20261010h', '20261010g', '20261010f', '20261010e', '20261009f', '20261009e', '20261009d', '20261009c', '20261009b', '20261009a', '20261006d', '20261006c', '20261006b', '20261006a', '20261005f', '20261005e', '20261005c', '20261005b', '20261005a', '20261004b', '20261004a'];
 
 const expected = fs.readFileSync(CACHE_FILE, 'utf8').trim();
-if (!/^\d{8}[a-z]$/.test(expected)) {
+if (!/^\d{8}[a-z0-9]$/.test(expected)) {
   console.error('check-dist-asset-cache: invalid site-asset-cache.txt');
   process.exit(1);
 }
@@ -71,6 +71,29 @@ if (sectorJs.includes('syncPanelMinHeight')) {
 }
 if (!sectorJs.includes('data-skills-lightbox-trigger')) {
   console.error('check-dist-asset-cache: alt-skills-sector.js missing skills image lightbox');
+  process.exit(1);
+}
+
+const unversioned = [];
+const assetRef = /(?:href|src)="((?:\/?)(?:\.\.\/)?(?:js|css)\/[^"?#]+)(?:\?([^"]*))?"/gi;
+for (const file of walk(DIST)) {
+  if (!file.endsWith('.html')) continue;
+  const text = fs.readFileSync(file, 'utf8');
+  let m;
+  while ((m = assetRef.exec(text))) {
+    const q = m[2] || '';
+    if (!q.startsWith(`v=${expected}`)) {
+      unversioned.push({ file: path.relative(DIST, file), ref: m[1], q: q || '(none)' });
+    }
+  }
+}
+
+if (unversioned.length) {
+  console.error('check-dist-asset-cache: HTML references without current v= cache key:');
+  for (const u of unversioned.slice(0, 40)) {
+    console.error(`  ${u.file} → ${u.ref} ${u.q}`);
+  }
+  if (unversioned.length > 40) console.error(`  … and ${unversioned.length - 40} more`);
   process.exit(1);
 }
 

@@ -3,25 +3,18 @@ import { renderAltHomeHeader, renderAltHomeFooter, syncLangSwitchHrefs } from '.
 import { renderAltPageCta } from './alt-page-cta.js';
 import { renderFaqAccordionItem } from './faq-render.js';
 import { initFaq, initFaqFromHash } from './faq-accordion.js';
-import { currentLocale, getLocaleFromPathname } from './path-locale.js';
 import { resolveRouteFromLocation } from './site-routes.js';
+import { ensureBareSlugLocaleRedirect } from './bare-slug-locale.js';
+import { contentLocale } from './content-locale.js';
 
 const PAGE_CACHE = '20261010j';
 
-function pageLocale() {
-  return getLocaleFromPathname() ?? (document.documentElement.lang || 'en');
-}
-
-function copyLocale() {
-  return currentLocale();
-}
-
 function routeHref(key) {
-  return resolveRouteFromLocation(key, copyLocale(), location.pathname);
+  return resolveRouteFromLocation(key, contentLocale(), location.pathname);
 }
 
 function injectFaqJsonLd(copy) {
-  const items = getAllFaqItems(copyLocale());
+  const items = getAllFaqItems(contentLocale());
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -78,14 +71,15 @@ function renderMain(copy) {
 }
 
 function boot() {
+  if (ensureBareSlugLocaleRedirect()) return;
   document.body.setAttribute('data-alt-chrome', '');
-  const locale = pageLocale();
-  const copy = getFaqCopy(copyLocale());
+  const locale = contentLocale();
+  const copy = getFaqCopy(locale);
   document.title = copy.metaTitle;
   document.documentElement.lang = locale;
 
-  renderAltHomeHeader(copy, copyLocale(), { mode: 'site' });
-  renderAltHomeFooter({ footerTrademark: copy.footerTrademark }, copyLocale(), { mode: 'site' });
+  renderAltHomeHeader(copy, locale, { mode: 'site' });
+  renderAltHomeFooter({ footerTrademark: copy.footerTrademark }, locale, { mode: 'site' });
 
   const main = document.getElementById('faq-main');
   if (main) main.innerHTML = renderMain(copy);

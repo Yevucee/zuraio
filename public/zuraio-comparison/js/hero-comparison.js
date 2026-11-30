@@ -39,7 +39,7 @@ function renderTrustSignals() {
 function updateHeroVisual() {
   const img = document.querySelector('.hero-popup-img');
   if (img && SITE.heroPopup) {
-    img.src = `${assetHref(SITE.heroPopup)}?v=20260756`;
+    img.src = `${assetHref(SITE.heroPopup)}?v=20261130b`;
   }
 }
 

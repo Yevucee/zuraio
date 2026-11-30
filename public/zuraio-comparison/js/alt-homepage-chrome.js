@@ -8,6 +8,7 @@ const ALT_HOME_LOGO_WIDTH = 184;
 const ALT_HOME_LOGO_HEIGHT = 56;
 import { PUBLIC_SITE_LOCALES } from './locales.js';
 import { getLocaleLabels } from './locales.js';
+import { writeStoredLocale } from './locale-storage.js';
 import * as copyEn from './copy-en.js';
 import * as copyDe from './copy-de.js';
 import * as copyFr from './copy-fr.js';
@@ -229,11 +230,7 @@ export function bindLocalePreference(root = document) {
     a.addEventListener('click', () => {
       const code = a.getAttribute('hreflang');
       if (!code) return;
-      try {
-        localStorage.setItem('zuraio-locale', code);
-      } catch {
-        /* ignore */
-      }
+      writeStoredLocale(code);
     });
   });
 }

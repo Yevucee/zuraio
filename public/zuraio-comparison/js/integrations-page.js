@@ -1,19 +1,13 @@
 import { getIntegrationsCopy, SWISS_WORDMARK_CARDS } from './copy-integrations.js';
 import { renderAltHomeHeader, renderAltHomeFooter } from './alt-homepage-chrome.js';
-import { assetHref, currentLocale, getLocaleFromPathname } from './path-locale.js';
+import { assetHref } from './path-locale.js';
 import { resolveRouteFromLocation } from './site-routes.js';
 import { initAltPreviewMarquee } from './alt-integrations-marquee.js';
-
-function pageLocale() {
-  return getLocaleFromPathname() ?? (document.documentElement.lang || 'en');
-}
-
-function copyLocale() {
-  return currentLocale();
-}
+import { ensureBareSlugLocaleRedirect } from './bare-slug-locale.js';
+import { contentLocale } from './content-locale.js';
 
 function viewingLocale() {
-  return currentLocale();
+  return contentLocale();
 }
 
 function routeHref(key) {
@@ -57,7 +51,7 @@ function connectCardsHtml(cards) {
 
 function renderMain(copy) {
   const marqueeLabels = { en: 'Integrations', de: 'Integrationen', fr: 'Intégrations', it: 'Integrazioni' };
-  const marqueeLabel = marqueeLabels[copyLocale()] ?? 'Integrations';
+  const marqueeLabel = marqueeLabels[contentLocale()] ?? 'Integrations';
   return `
     <section class="alt-section alt-section--paper alt-int-hero">
       <div class="wrap alt-int-hero__stack">
@@ -122,14 +116,15 @@ function renderMain(copy) {
 }
 
 function boot() {
+  if (ensureBareSlugLocaleRedirect()) return;
   document.body.setAttribute('data-alt-chrome', '');
-  const locale = pageLocale();
-  const copy = getIntegrationsCopy(copyLocale());
+  const locale = contentLocale();
+  const copy = getIntegrationsCopy(locale);
   document.title = copy.metaTitle;
   document.documentElement.lang = locale;
 
-  renderAltHomeHeader(copy, copyLocale(), { mode: 'site' });
-  renderAltHomeFooter(copy, copyLocale(), { mode: 'site', omitFooterTrademark: true });
+  renderAltHomeHeader(copy, locale, { mode: 'site' });
+  renderAltHomeFooter(copy, locale, { mode: 'site', omitFooterTrademark: true });
 
   const main = document.getElementById('integrations-main');
   if (main) main.innerHTML = renderMain(copy);
