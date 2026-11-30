@@ -1,21 +1,15 @@
 import { getHowItHelpsCopy } from './copy-how-it-helps.js';
 import { renderAltHomeHeader, renderAltHomeFooter } from './alt-homepage-chrome.js';
-import { assetHref, currentLocale, getLocaleFromPathname } from './path-locale.js';
+import { assetHref } from './path-locale.js';
 import { resolveRouteFromLocation } from './site-routes.js';
+import { ensureBareSlugLocaleRedirect } from './bare-slug-locale.js';
+import { contentLocale } from './content-locale.js';
 import { SKILLS_IMAGE_MANIFEST as manifest } from './skills-image-manifest.js';
 
 const WEBSITE_ASSETS = 'assets/zuraio-website-assets';
 
-function pageLocale() {
-  return getLocaleFromPathname() ?? (document.documentElement.lang || 'en');
-}
-
-function copyLocale() {
-  return currentLocale();
-}
-
 function viewingLocale() {
-  return currentLocale();
+  return contentLocale();
 }
 
 function routeHref(key) {
@@ -47,6 +41,11 @@ function blockImage(copy, block) {
     height: inUse.height,
     alt: inUse.alt,
   };
+}
+
+// copyLocale for images
+function copyLocale() {
+  return contentLocale();
 }
 
 function featureMedia(img) {
@@ -132,14 +131,15 @@ function renderMain(copy) {
 }
 
 function boot() {
+  if (ensureBareSlugLocaleRedirect()) return;
   document.body.setAttribute('data-alt-chrome', '');
-  const locale = pageLocale();
-  const copy = getHowItHelpsCopy(copyLocale());
+  const locale = contentLocale();
+  const copy = getHowItHelpsCopy(locale);
   document.title = copy.metaTitle;
   document.documentElement.lang = locale;
 
-  renderAltHomeHeader(copy, copyLocale(), { mode: 'site', active: 'how' });
-  renderAltHomeFooter({ footerTrademark: copy.footerTrademark }, copyLocale(), { mode: 'site' });
+  renderAltHomeHeader(copy, locale, { mode: 'site', active: 'how' });
+  renderAltHomeFooter({ footerTrademark: copy.footerTrademark }, locale, { mode: 'site' });
 
   const main = document.getElementById('how-it-helps-main');
   if (main) main.innerHTML = renderMain(copy);

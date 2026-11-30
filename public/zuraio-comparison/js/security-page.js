@@ -1,23 +1,17 @@
 import { getSecurityCopy } from './copy-security.js';
 import { renderAltHomeHeader, renderAltHomeFooter } from './alt-homepage-chrome.js';
-import { assetHref, currentLocale, getLocaleFromPathname } from './path-locale.js';
+import { assetHref } from './path-locale.js';
 import { resolveRouteFromLocation } from './site-routes.js';
+import { ensureBareSlugLocaleRedirect } from './bare-slug-locale.js';
+import { contentLocale } from './content-locale.js';
 import { initControlParticles } from './control-particles.js';
 import { ALT_HOME_REASON_ICONS } from './alt-home-reason-icons.js';
 import { ROUTES_OUTCOME_CHECK } from './workflow-icons.js';
 
 const SECURITY_CACHE = '20261002a';
 
-function pageLocale() {
-  return getLocaleFromPathname() ?? (document.documentElement.lang || 'en');
-}
-
-function copyLocale() {
-  return currentLocale();
-}
-
 function viewingLocale() {
-  return currentLocale();
+  return contentLocale();
 }
 
 function routeHref(key) {
@@ -148,14 +142,15 @@ function renderMain(copy) {
 }
 
 function boot() {
+  if (ensureBareSlugLocaleRedirect()) return;
   document.body.setAttribute('data-alt-chrome', '');
-  const locale = pageLocale();
-  const copy = getSecurityCopy(copyLocale());
+  const locale = contentLocale();
+  const copy = getSecurityCopy(locale);
   document.title = copy.metaTitle;
   document.documentElement.lang = locale;
 
-  renderAltHomeHeader(copy, copyLocale(), { mode: 'site', active: 'security' });
-  renderAltHomeFooter({ ...copy, footerTrademark: copy.footerTrademark }, copyLocale(), {
+  renderAltHomeHeader(copy, locale, { mode: 'site', active: 'security' });
+  renderAltHomeFooter({ ...copy, footerTrademark: copy.footerTrademark }, locale, {
     mode: 'site',
     omitFooterTrademark: false,
   });

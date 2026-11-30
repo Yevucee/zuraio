@@ -1,4 +1,4 @@
-import { INTEGRATIONS, getIntegrationLabel, getIntegrationAlt } from './integrations-data.js?v=20260913';
+import { INTEGRATIONS, getIntegrationLabel, getIntegrationAlt } from './integrations-data.js?v=20261130b';
 import { getLocale } from './i18n.js';
 import { assetHref } from './path-locale.js';
 import { isInternalReviewMode, renderStatusBadge } from './internal-review.js';

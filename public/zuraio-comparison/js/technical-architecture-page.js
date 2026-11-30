@@ -1,8 +1,9 @@
 import { getTechnicalCopy } from './copy-technical.js';
 import { renderAltHomeHeader, renderAltHomeFooter } from './alt-homepage-chrome.js';
 import { renderAltPageCta } from './alt-page-cta.js';
-import { currentLocale, getLocaleFromPathname } from './path-locale.js';
 import { resolveRouteFromLocation } from './site-routes.js';
+import { ensureBareSlugLocaleRedirect } from './bare-slug-locale.js';
+import { contentLocale } from './content-locale.js';
 import { ROUTES_ICONS_WITH, ROUTES_OUTCOME_CHECK } from './workflow-icons.js';
 
 const RECORDED_ICONS = [
@@ -13,16 +14,8 @@ const RECORDED_ICONS = [
   ROUTES_ICONS_WITH[3],
 ];
 
-function pageLocale() {
-  return getLocaleFromPathname() ?? (document.documentElement.lang || 'en');
-}
-
-function copyLocale() {
-  return currentLocale();
-}
-
 function viewingLocale() {
-  return currentLocale();
+  return contentLocale();
 }
 
 function routeHref(key) {
@@ -214,16 +207,17 @@ function renderMain(copy) {
 }
 
 function boot() {
+  if (ensureBareSlugLocaleRedirect()) return;
   document.body.setAttribute('data-alt-chrome', '');
-  const locale = pageLocale();
-  const copy = getTechnicalCopy(copyLocale());
+  const locale = contentLocale();
+  const copy = getTechnicalCopy(locale);
   document.title = copy.metaTitle;
   document.documentElement.lang = locale;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc && copy.metaDescription) metaDesc.setAttribute('content', copy.metaDescription);
 
-  renderAltHomeHeader(copy, copyLocale(), { mode: 'site', active: 'it-partner' });
-  renderAltHomeFooter({ ...copy, footerTrademark: copy.footerTrademark }, copyLocale(), {
+  renderAltHomeHeader(copy, locale, { mode: 'site', active: 'it-partner' });
+  renderAltHomeFooter({ ...copy, footerTrademark: copy.footerTrademark }, locale, {
     mode: 'site',
     omitFooterTrademark: false,
   });

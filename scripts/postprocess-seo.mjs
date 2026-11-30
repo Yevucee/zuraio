@@ -24,6 +24,7 @@ import {
 import { buildOgShareImageMetaTags } from './og-share-meta.mjs';
 import { altHomePageTitle, altHomeMetaDescription } from './homepage-preview-seo.mjs';
 import { injectHomeLocaleRedirectEarly } from './home-locale-redirect.mjs';
+import { injectBareSlugLocaleRedirectEarly } from './bare-slug-locale-redirect.mjs';
 
 const copies = { en, de, fr, it };
 
@@ -368,6 +369,7 @@ ${altLocales.map((l) => `  <meta property="og:locale:alternate" content="${l}">`
 
   out = out.replace('</head>', `${headInject}</head>`);
   out = injectHomeLocaleRedirectEarly(out, locale, page);
+  out = injectBareSlugLocaleRedirectEarly(out, locale);
 
   return out;
 }

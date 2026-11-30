@@ -15,8 +15,8 @@ import {
   isInLocaleSubdir as pathIsInLocaleSubdir,
   langHrefForLocale,
 } from './path-locale.js';
-
-const LOCALE_KEY = 'zuraio-locale';
+import { readStoredLocale, writeStoredLocale } from './locale-storage.js';
+import { ensureBareSlugLocaleRedirect } from './bare-slug-locale.js';
 
 const copies = { en, de, fr, it };
 
@@ -43,13 +43,15 @@ export function getLocale() {
     const htmlLang = document.documentElement.lang?.split('-')[0];
     if (isSupportedLocale(htmlLang)) return htmlLang;
   }
-  const stored = localStorage.getItem(LOCALE_KEY);
+  const stored = readStoredLocale();
   if (isSupportedLocale(stored)) return stored;
-  return 'de';
+  return 'en';
 }
 
-/** On production, first visit to unprefixed URLs opens German (`/de/…`). Respects saved language. */
+/** Bare slug → stored locale (path SSOT), then production default `/de/…` when unset. */
 export function ensureDefaultLocaleRoute() {
+  if (ensureBareSlugLocaleRedirect()) return;
+
   const host = location.hostname;
   if (host === 'localhost' || host === '127.0.0.1') return;
 
@@ -58,7 +60,7 @@ export function ensureDefaultLocaleRoute() {
 
   if (getLocaleFromPath()) return;
 
-  const stored = localStorage.getItem(LOCALE_KEY);
+  const stored = readStoredLocale();
   const preferred = isSupportedLocale(stored) ? stored : 'de';
   if (preferred === 'en') return;
 
@@ -68,7 +70,7 @@ export function ensureDefaultLocaleRoute() {
 
 export function setLocale(locale) {
   if (!isSupportedLocale(locale)) return;
-  localStorage.setItem(LOCALE_KEY, locale);
+  writeStoredLocale(locale);
   const page = getCurrentPageFile();
   const hash = location.hash;
   const target = page === 'index.html' ? 'index.html' : page;

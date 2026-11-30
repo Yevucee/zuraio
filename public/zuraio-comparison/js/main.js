@@ -1,16 +1,16 @@
-import { renderHeader, renderFooter, initReveal, initTabs } from './site.js?v=20260750';
-import { initHeroComparison } from './hero-comparison.js?v=20260773';
-import { initProblemComparison } from './problem-comparison.js?v=20260716';
-import { initControlParticles } from './control-particles.js?v=20260766';
-import { initAuditParticles } from './audit-particles.js?v=20260768';
+import { renderHeader, renderFooter, initReveal, initTabs } from './site.js?v=20261130b';
+import { initHeroComparison } from './hero-comparison.js?v=20261130b';
+import { initProblemComparison } from './problem-comparison.js?v=20261130b';
+import { initControlParticles } from './control-particles.js?v=20261130b';
+import { initAuditParticles } from './audit-particles.js?v=20261130b';
 import { initScatteredKnowledge, renderScatteredKnowledge } from './scattered-knowledge.js';
-import { initMarquee } from './integrations-marquee.js?v=20260913';
+import { initMarquee } from './integrations-marquee.js?v=20261130b';
 import { initFaq } from './faq-accordion.js';
 import { initInternalReview, refreshInternalReview, isInternalReviewMode } from './internal-review.js';
 import { initLogoWatermarks } from './logo-watermarks.js';
-import { initRoutesDiagram, refreshRoutesDiagram } from './routes-diagram.js?v=20260820';
-import { applyAllTranslations, ensureDefaultLocaleRoute, getLocale, initLocaleSwitcher } from './i18n.js?v=20260915';
-import { initContactForm } from './contact-form.js?v=20260914';
+import { initRoutesDiagram, refreshRoutesDiagram } from './routes-diagram.js?v=20261130b';
+import { applyAllTranslations, ensureDefaultLocaleRoute, getLocale, initLocaleSwitcher } from './i18n.js?v=20261130b';
+import { initContactForm } from './contact-form.js?v=20261130b';
 
 const TECHNICAL_PAGES = new Set([
   'technicalArchitecture',

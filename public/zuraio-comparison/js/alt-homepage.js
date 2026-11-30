@@ -5,7 +5,9 @@ import { initFaq, initFaqFromHash } from './faq-accordion.js';
 import { getFaqCopy, getHomePreviewFaqItems } from './copy-faq.js';
 import { renderAltHomeFounders } from './alt-home-founders.js';
 import { renderFaqAccordionItem } from './faq-render.js';
-import { assetHref, currentLocale, detectSiteBase } from './path-locale.js';
+import { assetHref, detectSiteBase } from './path-locale.js';
+import { ensureBareSlugLocaleRedirect } from './bare-slug-locale.js';
+import { contentLocale } from './content-locale.js';
 import { resolveRouteFromLocation } from './site-routes.js';
 import { isPreviewDevMode, formatPreviewHtml } from './alt-preview-utils.js';
 import { initControlParticles } from './control-particles.js';
@@ -17,7 +19,7 @@ import { renderSkillsSectorTabs, initSkillsSectorTabs } from './alt-skills-secto
 const SPEECH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
 
 function previewLocale() {
-  return currentLocale();
+  return contentLocale();
 }
 
 function routeHref(routeKey) {
@@ -528,6 +530,7 @@ function bindAnalytics(heroVariant) {
 }
 
 export function bootAltHomepage() {
+  if (ensureBareSlugLocaleRedirect()) return;
   const locale = previewLocale();
   const copy = getAltHomeCopy(locale);
   if (!copy) {
